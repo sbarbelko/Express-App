@@ -16,3 +16,11 @@ const tasks = [
 module.exports.getTasks = (req, res) => {
   res.status(200).send(tasks)
 }
+
+module.exports.createTasks = (req, res) => {
+  const { body } = req
+
+  tasks.push({ ...body, id: uuidv4() })
+
+  res.status(201).send(tasks)
+}
