@@ -35,3 +35,16 @@ module.exports.getTaskById = (req, res) => {
     res.status(404).send('Task not found')
   }
 }
+
+module.exports.updateTaskById = (req, res) => {
+  const { body } = req
+  const taskId = req.params.id
+  const foundTask = tasks.findIndex(t => t.id === taskId)
+
+  if (foundTask === -1) {
+    res.status(404).send('Task not found')
+  } else {
+    tasks[foundTask] = { ...tasks[foundTask], ...body }
+    res.status(200).send(tasks[foundTask])
+  }
+}
