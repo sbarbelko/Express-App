@@ -48,3 +48,15 @@ module.exports.updateTaskById = (req, res) => {
     res.status(200).send(tasks[foundTask])
   }
 }
+
+module.exports.deleteTaskById = (req, res) => {
+  const taskId = req.params.id
+  const foundTask = tasks.findIndex(t => t.id === taskId)
+
+  if (foundTask === -1) {
+    res.status(404).send('Task not found')
+  } else {
+    tasks.splice(foundTask, 1)
+    res.status(204).send()
+  }
+}
