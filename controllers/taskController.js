@@ -7,7 +7,7 @@ const tasks = [
     taskDescription: 'Go here, do this'
   },
   {
-    id: '123456',
+    id: '2',
     taskName: 'Task2',
     taskDescription: 'Go here, do smth'
   }
@@ -23,4 +23,15 @@ module.exports.createTasks = (req, res) => {
   tasks.push({ ...body, id: uuidv4() })
 
   res.status(201).send(tasks)
+}
+
+module.exports.getTaskById = (req, res) => {
+  const taskId = req.params.id
+  const foundTask = tasks.find(t => t.id === taskId)
+
+  if (foundTask) {
+    res.status(200).send(foundTask)
+  } else {
+    res.status(404).send('Task not found')
+  }
 }
